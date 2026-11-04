@@ -29,7 +29,7 @@ public class JwtValidation {
     }
 
 
-    public  boolean isValidToken(String token) {
+    public boolean isValidToken(String token) {
         boolean isValid  = false ;
         if((redisContainsAccessToken(token) || redisContainsRefreshToken(token))
                 && (!isTokenRevoked(token) && isValidIssueDate(token)) ){

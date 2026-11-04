@@ -90,9 +90,10 @@ public class FormsController {
             " 'ROLE_PURCHASE', " +
             "'ROLE_STOCK')")
     @ResponseStatus(HttpStatus.OK)
-    public List<Forms> getAllForms(@RequestHeader("User-Email") String email) {
-        return formsRepository.findFormsByCountry(email);
+    public List<Forms> getAllForms(@RequestHeader("User-Email") String email , HttpServletRequest theRequest) {
+        return formService.getFormsByCountry(email, theRequest);
     }
+
 
     //read one
     @GetMapping("/id/{idDemand}")

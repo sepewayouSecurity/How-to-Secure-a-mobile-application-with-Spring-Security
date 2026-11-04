@@ -20,4 +20,10 @@ public class FormulaireService {
         return formsRepository.findFormsByEmail(email);
     }
 
+    public List<Forms> getFormsByCountry(String email , HttpServletRequest theRequest){
+        SanitizeHeader sanitizeHeader = new SanitizeHeader() ;
+        sanitizeHeader.verifyHeader(email, theRequest);
+        return formsRepository.findFormsByCountry(email);
+    }
+
 }
